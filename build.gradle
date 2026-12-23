@@ -1,0 +1,98 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '4.2.1'
+    id 'io.spring.dependency-management' version '1.1.7'
+}
+
+group = 'com.bankly'
+version = '0.0.1-SNAPSHOT'
+description = 'BanklyAPI'
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+repositories {
+    mavenCentral()
+}
+
+
+dependencies {
+    // Spring Boot Framework
+    implementation 'org.springframework.boot:spring-boot-starter'
+    implementation 'org.springframework.boot:spring-boot-starter-webmvc'
+    implementation 'org.springframework.boot:spring-boot-starter-validation'
+    implementation 'org.springframework.boot:spring-boot-starter-actuator'
+
+    // Database - PostgreSQL
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'org.postgresql:postgresql'
+
+    // Database - MongoDB (AI Chat History)
+    // implementation 'org.springframework.boot:spring-boot-starter-data-mongodb'
+
+    // Flyway Migration
+    implementation 'org.springframework.boot:spring-boot-starter-flyway'
+    implementation 'org.flywaydb:flyway-database-postgresql'
+
+    // Security
+    implementation 'org.springframework.boot:spring-boot-starter-security'
+
+    // Google OAuth2
+    // implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-client'
+
+    // Cache
+    implementation 'org.springframework.boot:spring-boot-starter-cache'
+    // Caffeine will be added when implementing merchant caching
+
+    // Lombok
+    compileOnly 'org.projectlombok:lombok'
+    annotationProcessor 'org.projectlombok:lombok'
+    testCompileOnly 'org.projectlombok:lombok'
+    testAnnotationProcessor 'org.projectlombok:lombok'
+
+    // MapStruct
+    // implementation 'org.mapstruct:mapstruct:YOUR_VERSION'
+    // annotationProcessor 'org.mapstruct:mapstruct-processor:YOUR_VERSION'
+    // annotationProcessor 'org.projectlombok:lombok-mapstruct-binding:0.2.0'
+
+    // JWT
+    // implementation 'io.jsonwebtoken:jjwt-api:YOUR_VERSION'
+    // runtimeOnly 'io.jsonwebtoken:jjwt-impl:YOUR_VERSION'
+    // runtimeOnly 'io.jsonwebtoken:jjwt-jackson:YOUR_VERSION'
+
+    // Swagger / OpenAPI
+    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:3.2.1'
+
+    // PDF Statements
+    // implementation 'com.github.librepdf:openpdf:YOUR_VERSION'
+
+    // AI Assistant - Spring AI + Google GenAI
+    // implementation platform('org.springframework.ai:spring-ai-bom:YOUR_VERSION')
+    // implementation 'org.springframework.ai:spring-ai-starter-model-google-genai'
+
+    // Testing
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+
+    // Testcontainers
+    // testImplementation 'org.springframework.boot:spring-boot-testcontainers'
+    // testImplementation 'org.testcontainers:testcontainers-junit-jupiter'
+    // testImplementation 'org.testcontainers:testcontainers-postgresql'
+    // testImplementation 'org.testcontainers:testcontainers-mongodb'
+
+    // Architecture Testing
+    // testImplementation 'com.tngtech.archunit:archunit-junit5:YOUR_VERSION'
+
+    // Development Tools
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    // JUnit Platform
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+
+tasks.named('test') {
+    useJUnitPlatform()
+}

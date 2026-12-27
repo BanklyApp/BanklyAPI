@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:18.7-alpine
+    container_name: bankly-postgresDB
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    ports:
+      - "5432:5432"
+    networks: [bankly-network]
+    volumes:
+      - postgres-data:/var/lib/postgresql
+  mongo:
+    image: mongo:8.0.40-noble
+    container_name: bankly-mongoDB
+    environment:
+      MONGO_INITDB_DATABASE: ${MONGO_DB}
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASSWORD}
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks: [bankly-network]
+    volumes:
+      - mongo-data:/data/db
+volumes:
+    postgres-data:
+        driver: local
+    mongo-data:
+        driver: local
+networks:
+  bankly-network:
+    driver: bridge

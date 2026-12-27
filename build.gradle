@@ -38,7 +38,7 @@ dependencies {
     implementation 'org.flywaydb:flyway-database-postgresql'
 
     // Security
-    implementation 'org.springframework.boot:spring-boot-starter-security'
+    // implementation 'org.springframework.boot:spring-boot-starter-security'
 
     // Google OAuth2
     // implementation 'org.springframework.boot:spring-boot-starter-security-oauth2-client'
